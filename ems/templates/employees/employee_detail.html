@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <!-- PROFILE CARD -->
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+
+                <!-- Avatar -->
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width: 90px; height: 90px; font-size: 32px;">
+                    {{ employee.user.username|first|upper }}
+                </div>
+
+                <h5 class="mb-1">{{ employee.user.username }}</h5>
+
+                {% if employee.user.is_staff %}
+                    <span class="badge bg-danger">Admin</span>
+                {% else %}
+                    <span class="badge bg-secondary">Employee</span>
+                {% endif %}
+
+                <hr>
+
+                <p class="text-muted mb-1">
+                    Employee ID
+                </p>
+                <strong>{{ employee.employee_id }}</strong>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAILS CARD -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="mb-4">Employee Details</h4>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Department</div>
+                    <div class="col-sm-8 fw-semibold">{{ employee.department }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Designation</div>
+                    <div class="col-sm-8 fw-semibold">{{ employee.designation }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Salary</div>
+                    <div class="col-sm-8 fw-semibold">
+                        ₹{{ employee.salary }}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Date of Joining</div>
+                    <div class="col-sm-8 fw-semibold">
+                        {{ employee.date_of_joining }}
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+                        ← Back to Employees
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
